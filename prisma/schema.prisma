@@ -1,0 +1,126 @@
+// This is your Prisma schema file for Faraz Wooden Industries
+// Learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "windows", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  // For local development we use SQLite (single file, zero config).
+  // For production, change to "postgresql" and set a real DATABASE_URL (Neon, Supabase, Railway, etc).
+  provider = "sqlite"
+  url      = env("DATABASE_URL") // for sqlite use: "file:./dev.db"   (or keep postgres url)
+}
+
+model Order {
+  id             String   @id @default(cuid())
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  // Customer information
+  customerName   String
+  phone          String
+  address        String?
+
+  // Order type: "cabinet" for custom cabinet/woodwork estimator, "service" for service orders
+  type           String   // "cabinet" | "service"
+
+  // Structured details as JSON (dimensions, material, calc breakdown, service info, etc.)
+  details        Json
+
+  // Calculated / quoted price at time of order (in IRR)
+  estimatedPrice Float?
+
+  // Additional customer notes
+  notes          String?
+
+  // Workflow status
+  status         String   @default("NEW") // NEW | REVIEWING | IN_PROGRESS | COMPLETED | DELIVERED
+
+  // Admin internal notes
+  adminNotes     String?
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  name        String
+  slug        String   @unique
+  price       Float    // in IRR, e.g. 12500000
+  image       String   // URL or /images/ path
+  description String
+  specs       String // Plain text or bullet list as text for simplicity
+  category    String?  // e.g. "میز ناهارخوری", "کمد"
+  inStock     Boolean  @default(true)
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+
+  title       String
+  slug        String   @unique
+  description String
+  priceNote   String?  // "شروع قیمت از ۸۵۰,۰۰۰ تومان به ازای هر متر مربع"
+  image       String?
+  // For estimator hint or order CTA text
+  ctaText     String?  @default("ثبت سفارش این خدمت")
+}
+
+model PortfolioItem {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+
+  title       String
+  category    String   // "کابینت آشپزخانه" | "کمد دیواری" | "کتابخانه" | "میز و صندلی" etc.
+  image       String
+  description String?
+}
+
+model Article {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  title       String
+  slug        String   @unique
+  excerpt     String   // short summary
+  content     String // Markdown content
+  image       String?
+  published   Boolean  @default(true)
+}
+
+model PriceConfig {
+  id                  String   @id @default("config")
+  updatedAt           DateTime @updatedAt
+
+  // Base material prices (per square meter in IRR)
+  mdf16mmPrice        Float    @default(920000)
+  mdf18mmPrice        Float    @default(1050000)
+  pvcSheetPrice       Float    @default(680000) // for membrane / PVC
+
+  // Labor & assembly (per m² of cabinet surface)
+  laborCabinetPerM2   Float    @default(1350000)
+  laborWardrobePerM2  Float    @default(980000)
+
+  // Add-ons (per unit)
+  singleDoorExtra     Float    @default(420000)
+  drawerExtra         Float    @default(310000)
+  softCloseExtra      Float    @default(85000) // per mechanism
+
+  // General multiplier for complexity / design
+  designPremium       Float    @default(1.15) // 15% premium for premium designs
+
+  // Minimum order price (safety)
+  minimumPrice        Float    @default(8500000)
+}
+
+model AdminSession {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}

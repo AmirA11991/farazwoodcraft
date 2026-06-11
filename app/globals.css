@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+/* =========================================
+   Persian font via next/font (Vazirmatn)
+   - Reliable, no 404s, excellent Persian support.
+   - Loaded in app/layout.tsx
+   ========================================= */
+:root {
+  --font-sans: var(--font-vazirmatn), 'Vazirmatn', 'Noto Sans Arabic', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Luxury Dark Theme - Black & Cream */
+  --bg: #0a0a0a;
+  --bg-elevated: #121212;
+  --bg-card: #171717;
+  --border: #262626;
+  --border-light: #3a3a3a;
+
+  --text: #f5f5f5;
+  --text-secondary: #a3a3a3;
+  --text-muted: #737373;
+
+  --cream: #f4f1e9;
+  --cream-dark: #e8e0d1;
+  --gold: #b8976e;
+
+  --accent: #c5a26f;
+  --accent-hover: #d4b17f;
+
+  --success: #22c55e;
+  --warning: #eab308;
+  --error: #ef4444;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+/* Perfect RTL for Persian */
+html {
+  direction: rtl;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Elegant typography */
+h1, h2, h3, h4 {
+  font-feature-settings: "tnum";
+  letter-spacing: -0.025em;
+}
+
+p {
+  line-height: 1.75;
+}
+
+/* Luxury card & surfaces */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+              box-shadow 0.2s cubic-bezier(0.4, 0.0, 0.2, 1),
+              border-color 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  border-color: var(--border-light);
+}
+
+/* Buttons - Elegant minimal */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: all 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+  border-radius: 9999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--cream);
+  color: #111;
+  padding: 0.75rem 1.75rem;
+  font-size: 0.9375rem;
+}
+
+.btn-primary:hover {
+  background: var(--cream-dark);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-light);
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9375rem;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-elevated);
+  border-color: var(--text);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 0.5rem 1rem;
+}
+
+.btn-ghost:hover {
+  color: var(--text);
+  background: var(--bg-elevated);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #111;
+  padding: 0.75rem 1.75rem;
+}
+
+.btn-accent:hover {
+  background: var(--accent-hover);
+}
+
+/* Form inputs */
+.input, .textarea, select {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 0.5rem;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9375rem;
+  transition: all 0.15s ease;
+  width: 100%;
+}
+
+.input:focus, .textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(197, 162, 111, 0.1);
+}
+
+.input::placeholder, .textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Labels */
+.label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 0.375rem;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.badge-new { background: #1f2937; color: #93c5fd; }
+.badge-reviewing { background: #422006; color: #fcd34d; }
+.badge-progress { background: #1e3a8a; color: #93c5fd; }
+.badge-completed { background: #14532d; color: #86efac; }
+.badge-delivered { background: #052e16; color: #4ade80; }
+
+/* Tables */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  text-align: right;
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.table td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.table tr:hover td {
+  background: var(--bg-elevated);
+}
+
+/* Modal */
+.modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+/* Price estimator highlight */
+.price-display {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Gallery filter buttons */
+.filter-btn {
+  padding: 0.375rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  border: 1px solid var(--border);
+  transition: all 0.15s ease;
+  color: var(--text-secondary);
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--cream);
+  color: #111;
+  border-color: var(--cream);
+}
+
+/* Responsive images in cards */
+.img-container {
+  position: relative;
+  overflow: hidden;
+  background: #111;
+}
+
+.img-container img {
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.img-container:hover img {
+  transform: scale(1.04);
+}
+
+/* Section spacing */
+.section {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+}
+
+/* Admin sidebar */
+.admin-nav a {
+  transition: all 0.1s ease;
+}
+
+.admin-nav a.active,
+.admin-nav a:hover {
+  background: var(--bg-elevated);
+  color: var(--cream);
+}
+
+/* Toast container from sonner will be styled via provider */
